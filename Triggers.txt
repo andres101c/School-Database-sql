@@ -1,0 +1,77 @@
+
+--This trigger ensures that classes do not get overbooked
+CREATE OR REPLACE TRIGGER trg_check_section_capacity
+BEFORE INSERT ON ENROLLMENTS
+FOR EACH ROW
+DECLARE
+    v_capacity NUMBER;
+    v_current_count NUMBER;
+BEGIN
+    -- Get the max capacity for the section being enrolled in
+    SELECT Capacity INTO v_capacity
+    FROM SECTIONS
+    WHERE Section_ID = :NEW.SECTION_ID;
+
+    -- Count how many students are already enrolled in this section
+    SELECT COUNT(*) INTO v_current_count
+    FROM ENROLLMENTS
+    WHERE SECTION_ID = :NEW.SECTION_ID;
+
+    -- If the class is full, stop the insert
+    IF v_current_count >= v_capacity THEN
+        RAISE_APPLICATION_ERROR(-20003, 'Error: This section is fully booked. Enrollment denied.');
+    END IF;
+END;
+/
+
+
+-- This trigger maintains data accuracy for student grades. 
+-- The trigger prevents the update to avoid messing the student's GPA
+CREATE OR REPLACE TRIGGER trg_check_grade_limit
+BEFORE INSERT OR UPDATE ON STUDENT_GRADES
+FOR EACH ROW
+DECLARE
+    v_max_allowed NUMBER;
+BEGIN
+    -- Find the max score allowed for this specific Item_ID
+    SELECT MAX_SCORE INTO v_max_allowed
+    FROM GRADED_ITEMS
+    WHERE ITEM_ID = :NEW.ITEM_ID;
+
+    -- Check if the new score exceeds the limit
+    IF :NEW.SCORE > v_max_allowed THEN
+        RAISE_APPLICATION_ERROR(-20001, 'Error: Score cannot exceed the Max Score defined for this item.');
+    END IF;
+END;
+/
+
+
+-- This trigger prevents logical errors when administrators set up school terms
+-- If a user accidentally sets the start date to occur after the end date it the trigger stops the action and raises an error
+CREATE OR REPLACE TRIGGER trg_validate_term_dates
+BEFORE INSERT OR UPDATE ON TERMS
+FOR EACH ROW
+BEGIN
+    -- Ensure the start date is strictly before the end date
+    IF :NEW.START_DATE >= :NEW.END_DATE THEN
+        RAISE_APPLICATION_ERROR(-20002, 'Error: Term Start Date must be earlier than the End Date.');
+    END IF;
+END;
+/
+
+-- STEP 1: Artificially set the classroom size to 0 (make it full)
+UPDATE Sections SET Capacity = 0 WHERE Section_ID = 1;
+
+-- STEP 2: Try to enroll a student
+-- >>> YOU SHOULD SEE: ORA-20003: Error: This section is fully booked. <<<
+INSERT INTO Enrollments (ENROLLMENT_ID, STUDENT_ID, SECTION_ID, STATUS, FINAL_GRADE) 
+VALUES ('E99', 'STU05', 1, 'A', NULL);
+
+-- STEP 3: Reset the capacity back to 30 (Cleaning up)
+UPDATE Sections SET Capacity = 30 WHERE Section_ID = 1;
+
+INSERT INTO Student_Grades (GRADE_ID, ENROLLMENT_ID, ITEM_ID, SCORE) 
+VALUES ('G99', 'E001', 1, 200);
+
+INSERT INTO TERMS (TERM_ID, ACADEMIC_YEAR_ID, NAME, START_DATE, END_DATE, IS_ACTIVE) 
+VALUES ('T_FAIL', 2025, 'Impossible Term', TO_DATE('2025-12-01','YYYY-MM-DD'), TO_DATE('2025-01-01','YYYY-MM-DD'), 'N');

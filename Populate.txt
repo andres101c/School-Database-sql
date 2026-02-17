@@ -1,0 +1,249 @@
+-- 1. BASIC SETUP (Schools, Users - CLEANED, Years, Subjects, Rooms, Menus)
+INSERT INTO Schools (School_ID, School_Name) VALUES ('SCH01','Greenwood High');
+INSERT INTO Schools (School_ID, School_Name) VALUES ('SCH02','Lakeside Academy');
+INSERT INTO Schools (School_ID, School_Name) VALUES ('SCH03','Riverdale School');
+INSERT INTO Schools (School_ID, School_Name) VALUES ('SCH04','Sunnyvale High');
+INSERT INTO Schools (School_ID, School_Name) VALUES ('SCH05','Maple Leaf Academy');
+INSERT INTO Schools (School_ID, School_Name) VALUES ('SCH06','Oakridge School');
+INSERT INTO Schools (School_ID, School_Name) VALUES ('SCH07','Hilltop High');
+INSERT INTO Schools (School_ID, School_Name) VALUES ('SCH08','Cedar Valley School');
+INSERT INTO Schools (School_ID, School_Name) VALUES ('SCH09','Pinecrest Academy');
+INSERT INTO Schools (School_ID, School_Name) VALUES ('SCH10','Elmwood High');
+
+-- NOTE: Markdown formatting removed from emails below
+INSERT INTO Users (User_ID, Username, Email, Password_Hash, Role, Is_Active) VALUES ('U001','john_doe','john@example.com','pass123','Student','Y');
+INSERT INTO Users (User_ID, Username, Email, Password_Hash, Role, Is_Active) VALUES ('U002','mary_smith','mary@example.com','pass123','Student','Y');
+INSERT INTO Users (User_ID, Username, Email, Password_Hash, Role, Is_Active) VALUES ('U003','paul_lee','paul@example.com','pass123','Teacher','Y');
+INSERT INTO Users (User_ID, Username, Email, Password_Hash, Role, Is_Active) VALUES ('U004','lisa_johnson','lisa@example.com','pass123','Teacher','Y');
+INSERT INTO Users (User_ID, Username, Email, Password_Hash, Role, Is_Active) VALUES ('U005','kevin_kim','kevin@example.com','pass123','Parent','Y');
+INSERT INTO Users (User_ID, Username, Email, Password_Hash, Role, Is_Active) VALUES ('U006','emma_wong','emma@example.com','pass123','Parent','Y');
+INSERT INTO Users (User_ID, Username, Email, Password_Hash, Role, Is_Active) VALUES ('U007','ryan_clark','ryan@example.com','pass123','Student','Y');
+INSERT INTO Users (User_ID, Username, Email, Password_Hash, Role, Is_Active) VALUES ('U008','olivia_brown','olivia@example.com','pass123','Student','Y');
+INSERT INTO Users (User_ID, Username, Email, Password_Hash, Role, Is_Active) VALUES ('U009','david_lee','david@example.com','pass123','Teacher','Y');
+INSERT INTO Users (User_ID, Username, Email, Password_Hash, Role, Is_Active) VALUES ('U010','sarah_moore','sarah@example.com','pass123','Parent','Y');
+
+INSERT INTO Academic_Years (Year_ID, Name, Start_Date, End_Date) VALUES (2021,'2021-2022',TO_DATE('2021-09-01','YYYY-MM-DD'),TO_DATE('2022-06-15','YYYY-MM-DD'));
+INSERT INTO Academic_Years (Year_ID, Name, Start_Date, End_Date) VALUES (2022,'2022-2023',TO_DATE('2022-09-01','YYYY-MM-DD'),TO_DATE('2023-06-15','YYYY-MM-DD'));
+INSERT INTO Academic_Years (Year_ID, Name, Start_Date, End_Date) VALUES (2023,'2023-2024',TO_DATE('2023-09-01','YYYY-MM-DD'),TO_DATE('2024-06-15','YYYY-MM-DD'));
+INSERT INTO Academic_Years (Year_ID, Name, Start_Date, End_Date) VALUES (2024,'2024-2025',TO_DATE('2024-09-01','YYYY-MM-DD'),TO_DATE('2025-06-15','YYYY-MM-DD'));
+INSERT INTO Academic_Years (Year_ID, Name, Start_Date, End_Date) VALUES (2025,'2025-2026',TO_DATE('2025-09-01','YYYY-MM-DD'),TO_DATE('2026-06-15','YYYY-MM-DD'));
+INSERT INTO Academic_Years (Year_ID, Name, Start_Date, End_Date) VALUES (2026,'2026-2027',TO_DATE('2026-09-01','YYYY-MM-DD'),TO_DATE('2027-06-15','YYYY-MM-DD'));
+INSERT INTO Academic_Years (Year_ID, Name, Start_Date, End_Date) VALUES (2027,'2027-2028',TO_DATE('2027-09-01','YYYY-MM-DD'),TO_DATE('2028-06-15','YYYY-MM-DD'));
+INSERT INTO Academic_Years (Year_ID, Name, Start_Date, End_Date) VALUES (2028,'2028-2029',TO_DATE('2028-09-01','YYYY-MM-DD'),TO_DATE('2029-06-15','YYYY-MM-DD'));
+INSERT INTO Academic_Years (Year_ID, Name, Start_Date, End_Date) VALUES (2029,'2029-2030',TO_DATE('2029-09-01','YYYY-MM-DD'),TO_DATE('2030-06-15','YYYY-MM-DD'));
+INSERT INTO Academic_Years (Year_ID, Name, Start_Date, End_Date) VALUES (2030,'2030-2031',TO_DATE('2030-09-01','YYYY-MM-DD'),TO_DATE('2031-06-15','YYYY-MM-DD'));
+
+INSERT INTO Subjects (Subject_ID, Subject_Code, Name) VALUES (101,'MTH1','Mathematics');
+INSERT INTO Subjects (Subject_ID, Subject_Code, Name) VALUES (102,'SCI1','Science');
+INSERT INTO Subjects (Subject_ID, Subject_Code, Name) VALUES (103,'HIS1','History');
+INSERT INTO Subjects (Subject_ID, Subject_Code, Name) VALUES (104,'ENG1','English');
+INSERT INTO Subjects (Subject_ID, Subject_Code, Name) VALUES (105,'ART1','Art');
+INSERT INTO Subjects (Subject_ID, Subject_Code, Name) VALUES (106,'MUS1','Music');
+INSERT INTO Subjects (Subject_ID, Subject_Code, Name) VALUES (107,'PE01','Physical Ed');
+INSERT INTO Subjects (Subject_ID, Subject_Code, Name) VALUES (108,'CS01','Computer Science');
+INSERT INTO Subjects (Subject_ID, Subject_Code, Name) VALUES (109,'GEO1','Geography');
+INSERT INTO Subjects (Subject_ID, Subject_Code, Name) VALUES (110,'LAN1','Languages');
+
+INSERT INTO Rooms (ROOM_ID, BUILDING, CAPACITY) VALUES ('R001','B01',30);
+INSERT INTO Rooms (ROOM_ID, BUILDING, CAPACITY) VALUES ('R002','B01',25);
+INSERT INTO Rooms (ROOM_ID, BUILDING, CAPACITY) VALUES ('R003','B02',20);
+INSERT INTO Rooms (ROOM_ID, BUILDING, CAPACITY) VALUES ('R004','B02',35);
+INSERT INTO Rooms (ROOM_ID, BUILDING, CAPACITY) VALUES ('R005','B03',40);
+INSERT INTO Rooms (ROOM_ID, BUILDING, CAPACITY) VALUES ('R006','B03',28);
+INSERT INTO Rooms (ROOM_ID, BUILDING, CAPACITY) VALUES ('R007','B04',32);
+INSERT INTO Rooms (ROOM_ID, BUILDING, CAPACITY) VALUES ('R008','B04',27);
+INSERT INTO Rooms (ROOM_ID, BUILDING, CAPACITY) VALUES ('R009','B05',30);
+INSERT INTO Rooms (ROOM_ID, BUILDING, CAPACITY) VALUES ('R010','B05',33);
+
+INSERT INTO Menu_Items (Item_ID, Name, Price, Is_Available) VALUES (1, 'Burger', 3.50, 'Y');
+INSERT INTO Menu_Items (Item_ID, Name, Price, Is_Available) VALUES (2, 'Pizza', 4.00, 'Y');
+INSERT INTO Menu_Items (Item_ID, Name, Price, Is_Available) VALUES (3, 'Salad', 2.75, 'Y');
+INSERT INTO Menu_Items (Item_ID, Name, Price, Is_Available) VALUES (4, 'Fries', 1.50, 'Y');
+INSERT INTO Menu_Items (Item_ID, Name, Price, Is_Available) VALUES (5, 'Soda', 1.25, 'Y');
+INSERT INTO Menu_Items (Item_ID, Name, Price, Is_Available) VALUES (6, 'Juice', 1.50, 'Y');
+INSERT INTO Menu_Items (Item_ID, Name, Price, Is_Available) VALUES (7, 'Chicken Wrap', 3.75, 'Y');
+INSERT INTO Menu_Items (Item_ID, Name, Price, Is_Available) VALUES (8, 'Fruit Cup', 2.00, 'Y');
+INSERT INTO Menu_Items (Item_ID, Name, Price, Is_Available) VALUES (9, 'Cookies', 0.75, 'Y');
+INSERT INTO Menu_Items (Item_ID, Name, Price, Is_Available) VALUES (10, 'Yogurt', 1.00, 'Y');
+
+-- 2. TERMS (MUST BE INSERTED BEFORE SECTIONS)
+INSERT INTO TERMS (TERM_ID, ACADEMIC_YEAR_ID, NAME, START_DATE, END_DATE, IS_ACTIVE) VALUES ('T2025F', 2025, 'Fall 2025', TO_DATE('2025-09-01','YYYY-MM-DD'), TO_DATE('2025-12-20','YYYY-MM-DD'), 'Y');
+INSERT INTO TERMS (TERM_ID, ACADEMIC_YEAR_ID, NAME, START_DATE, END_DATE, IS_ACTIVE) VALUES ('T2026S', 2025, 'Spring 2026', TO_DATE('2026-01-10','YYYY-MM-DD'), TO_DATE('2026-05-15','YYYY-MM-DD'), 'Y');
+INSERT INTO TERMS (TERM_ID, ACADEMIC_YEAR_ID, NAME, START_DATE, END_DATE, IS_ACTIVE) VALUES ('T2026SU', 2025, 'Summer 2026', TO_DATE('2026-06-01','YYYY-MM-DD'), TO_DATE('2026-08-01','YYYY-MM-DD'), 'Y');
+INSERT INTO TERMS (TERM_ID, ACADEMIC_YEAR_ID, NAME, START_DATE, END_DATE, IS_ACTIVE) VALUES ('T2024F', 2024, 'Fall 2024', TO_DATE('2024-09-01','YYYY-MM-DD'), TO_DATE('2024-12-20','YYYY-MM-DD'), 'N');
+INSERT INTO TERMS (TERM_ID, ACADEMIC_YEAR_ID, NAME, START_DATE, END_DATE, IS_ACTIVE) VALUES ('T2025S', 2024, 'Spring 2025', TO_DATE('2025-01-10','YYYY-MM-DD'), TO_DATE('2025-05-15','YYYY-MM-DD'), 'N');
+INSERT INTO TERMS (TERM_ID, ACADEMIC_YEAR_ID, NAME, START_DATE, END_DATE, IS_ACTIVE) VALUES ('T2025SU', 2024, 'Summer 2025', TO_DATE('2025-06-01','YYYY-MM-DD'), TO_DATE('2025-08-01','YYYY-MM-DD'), 'N');
+INSERT INTO TERMS (TERM_ID, ACADEMIC_YEAR_ID, NAME, START_DATE, END_DATE, IS_ACTIVE) VALUES ('T2023F', 2023, 'Fall 2023', TO_DATE('2023-09-01','YYYY-MM-DD'), TO_DATE('2023-12-20','YYYY-MM-DD'), 'N');
+INSERT INTO TERMS (TERM_ID, ACADEMIC_YEAR_ID, NAME, START_DATE, END_DATE, IS_ACTIVE) VALUES ('T2024S', 2023, 'Spring 2024', TO_DATE('2024-01-10','YYYY-MM-DD'), TO_DATE('2024-05-15','YYYY-MM-DD'), 'N');
+INSERT INTO TERMS (TERM_ID, ACADEMIC_YEAR_ID, NAME, START_DATE, END_DATE, IS_ACTIVE) VALUES ('T2024SU', 2023, 'Summer 2024', TO_DATE('2024-06-01','YYYY-MM-DD'), TO_DATE('2024-08-01','YYYY-MM-DD'), 'N');
+INSERT INTO TERMS (TERM_ID, ACADEMIC_YEAR_ID, NAME, START_DATE, END_DATE, IS_ACTIVE) VALUES ('T2023S', 2022, 'Spring 2023', TO_DATE('2023-01-10','YYYY-MM-DD'), TO_DATE('2023-05-15','YYYY-MM-DD'), 'N');
+
+-- 3. PEOPLE & DEPARTMENTS (Requires Users)
+INSERT INTO Departments (Department_ID, Director_User_ID, Name) VALUES ('D001','U003','Math');
+INSERT INTO Departments (Department_ID, Director_User_ID, Name) VALUES ('D002','U004','Science');
+INSERT INTO Departments (Department_ID, Director_User_ID, Name) VALUES ('D003','U009','History');
+INSERT INTO Departments (Department_ID, Director_User_ID, Name) VALUES ('D004','U003','English');
+INSERT INTO Departments (Department_ID, Director_User_ID, Name) VALUES ('D005','U004','Art');
+INSERT INTO Departments (Department_ID, Director_User_ID, Name) VALUES ('D006','U009','Music');
+INSERT INTO Departments (Department_ID, Director_User_ID, Name) VALUES ('D007','U003','PE');
+INSERT INTO Departments (Department_ID, Director_User_ID, Name) VALUES ('D008','U004','Computer Science');
+INSERT INTO Departments (Department_ID, Director_User_ID, Name) VALUES ('D009','U009','Geography');
+INSERT INTO Departments (Department_ID, Director_User_ID, Name) VALUES ('D010','U003','Languages');
+
+-- NOTE: Markdown formatting removed from emails below
+INSERT INTO Student (Student_ID, School_ID, User_ID, First_Name, Last_Name, Student_Email, DOB, Is_Active) VALUES ('STU01','SCH01','U001','John','Doe','john@student.com',TO_DATE('2005-03-15','YYYY-MM-DD'),'Y');
+INSERT INTO Student (Student_ID, School_ID, User_ID, First_Name, Last_Name, Student_Email, DOB, Is_Active) VALUES ('STU02','SCH02','U002','Mary','Smith','mary@student.com',TO_DATE('2006-05-22','YYYY-MM-DD'),'Y');
+INSERT INTO Student (Student_ID, School_ID, User_ID, First_Name, Last_Name, Student_Email, DOB, Is_Active) VALUES ('STU03','SCH03','U007','Ryan','Clark','ryan@student.com',TO_DATE('2005-08-10','YYYY-MM-DD'),'Y');
+INSERT INTO Student (Student_ID, School_ID, User_ID, First_Name, Last_Name, Student_Email, DOB, Is_Active) VALUES ('STU04','SCH04','U008','Olivia','Brown','olivia@student.com',TO_DATE('2006-01-17','YYYY-MM-DD'),'Y');
+INSERT INTO Student (Student_ID, School_ID, User_ID, First_Name, Last_Name, Student_Email, DOB, Is_Active) VALUES ('STU05','SCH05','U001','Alex','Taylor','alex@student.com',TO_DATE('2005-12-03','YYYY-MM-DD'),'Y');
+INSERT INTO Student (Student_ID, School_ID, User_ID, First_Name, Last_Name, Student_Email, DOB, Is_Active) VALUES ('STU06','SCH06','U002','Emma','Wong','emma@student.com',TO_DATE('2006-07-25','YYYY-MM-DD'),'Y');
+INSERT INTO Student (Student_ID, School_ID, User_ID, First_Name, Last_Name, Student_Email, DOB, Is_Active) VALUES ('STU07','SCH07','U007','Liam','Johnson','liam@student.com',TO_DATE('2005-09-12','YYYY-MM-DD'),'Y');
+INSERT INTO Student (Student_ID, School_ID, User_ID, First_Name, Last_Name, Student_Email, DOB, Is_Active) VALUES ('STU08','SCH08','U008','Sophia','Martinez','sophia@student.com',TO_DATE('2006-04-30','YYYY-MM-DD'),'Y');
+INSERT INTO Student (Student_ID, School_ID, User_ID, First_Name, Last_Name, Student_Email, DOB, Is_Active) VALUES ('STU09','SCH09','U001','Noah','Lee','noah@student.com',TO_DATE('2005-11-05','YYYY-MM-DD'),'Y');
+INSERT INTO Student (Student_ID, School_ID, User_ID, First_Name, Last_Name, Student_Email, DOB, Is_Active) VALUES ('STU10','SCH10','U002','Ava','Kim','ava@student.com',TO_DATE('2006-06-18','YYYY-MM-DD'),'Y');
+
+INSERT INTO Teacher (TEACHER_ID, USER_ID, DEPARTMENT_ID, FIRST_NAME, LAST_NAME, EMAIL, IS_ACTIVE) VALUES ('T004','U003','D004','Anna','White','anna@example.com','Y');
+INSERT INTO Teacher (TEACHER_ID, USER_ID, DEPARTMENT_ID, FIRST_NAME, LAST_NAME, EMAIL, IS_ACTIVE) VALUES ('T005','U004','D005','Mark','Green','mark@example.com','Y');
+INSERT INTO Teacher (TEACHER_ID, USER_ID, DEPARTMENT_ID, FIRST_NAME, LAST_NAME, EMAIL, IS_ACTIVE) VALUES ('T006','U009','D006','Emma','Harris','emmah@example.com','Y');
+INSERT INTO Teacher (TEACHER_ID, USER_ID, DEPARTMENT_ID, FIRST_NAME, LAST_NAME, EMAIL, IS_ACTIVE) VALUES ('T007','U003','D007','Ryan','Clark','ryanc@example.com','Y');
+INSERT INTO Teacher (TEACHER_ID, USER_ID, DEPARTMENT_ID, FIRST_NAME, LAST_NAME, EMAIL, IS_ACTIVE) VALUES ('T008','U004','D008','Olivia','Brown','oliviab@example.com','Y');
+INSERT INTO Teacher (TEACHER_ID, USER_ID, DEPARTMENT_ID, FIRST_NAME, LAST_NAME, EMAIL, IS_ACTIVE) VALUES ('T009','U009','D009','Liam','Martin','liam@example.com','Y');
+INSERT INTO Teacher (TEACHER_ID, USER_ID, DEPARTMENT_ID, FIRST_NAME, LAST_NAME, EMAIL, IS_ACTIVE) VALUES ('T010','U003','D010','Sophia','Lee','sophial@example.com','Y');
+INSERT INTO Teacher (TEACHER_ID, USER_ID, DEPARTMENT_ID, FIRST_NAME, LAST_NAME, EMAIL, IS_ACTIVE) VALUES ('T001','U001','D001','James','Smith','james@example.com','Y');
+INSERT INTO Teacher (TEACHER_ID, USER_ID, DEPARTMENT_ID, FIRST_NAME, LAST_NAME, EMAIL, IS_ACTIVE) VALUES ('T002','U002','D002','Emily','Johnson','emily@example.com','Y');
+INSERT INTO Teacher (TEACHER_ID, USER_ID, DEPARTMENT_ID, FIRST_NAME, LAST_NAME, EMAIL, IS_ACTIVE) VALUES ('T003','U003','D003','Michael','Davis','michael@example.com','Y');
+
+INSERT INTO Parents (PARENT_ID, USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL, IS_ACTIVE) VALUES ('P001','U001','John','Doe',1234567890,'john@example.com','Y');
+INSERT INTO Parents (PARENT_ID, USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL, IS_ACTIVE) VALUES ('P002','U002','Mary','Smith',2345678901,'mary@example.com','Y');
+INSERT INTO Parents (PARENT_ID, USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL, IS_ACTIVE) VALUES ('P003','U003','Robert','Brown',3456789012,'paul@example.com','Y');
+INSERT INTO Parents (PARENT_ID, USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL, IS_ACTIVE) VALUES ('P004','U004','Linda','Johnson',4567890123,'lisa@example.com','Y');
+INSERT INTO Parents (PARENT_ID, USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL, IS_ACTIVE) VALUES ('P005','U005','Michael','Williams',5678901234,'kevin@example.com','Y');
+INSERT INTO Parents (PARENT_ID, USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL, IS_ACTIVE) VALUES ('P006','U006','Elizabeth','Jones',6789012345,'emma@example.com','Y');
+INSERT INTO Parents (PARENT_ID, USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL, IS_ACTIVE) VALUES ('P007','U007','William','Garcia',7890123456,'ryan@example.com','Y');
+INSERT INTO Parents (PARENT_ID, USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL, IS_ACTIVE) VALUES ('P008','U008','Patricia','Martinez',8901234567,'olivia@example.com','Y');
+INSERT INTO Parents (PARENT_ID, USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL, IS_ACTIVE) VALUES ('P009','U009','James','Rodriguez',9012345678,'david@example.com','Y');
+INSERT INTO Parents (PARENT_ID, USER_ID, FIRST_NAME, LAST_NAME, PHONE_NUMBER, EMAIL, IS_ACTIVE) VALUES ('P010','U010','Barbara','Lopez',1230984567,'sarah@example.com','Y');
+
+INSERT INTO Contacts (Contact_ID, Student_ID, First_Name, Last_Name, Phone_Nr, Relationship) VALUES ('C001','STU01','Anna','Doe',1234567890,'Mother');
+INSERT INTO Contacts (Contact_ID, Student_ID, First_Name, Last_Name, Phone_Nr, Relationship) VALUES ('C002','STU02','Peter','Smith',2345678901,'Father');
+INSERT INTO Contacts (Contact_ID, Student_ID, First_Name, Last_Name, Phone_Nr, Relationship) VALUES ('C003','STU03','Linda','Clark',3456789012,'Mother');
+INSERT INTO Contacts (Contact_ID, Student_ID, First_Name, Last_Name, Phone_Nr, Relationship) VALUES ('C004','STU04','Michael','Brown',4567890123,'Father');
+INSERT INTO Contacts (Contact_ID, Student_ID, First_Name, Last_Name, Phone_Nr, Relationship) VALUES ('C005','STU05','Susan','Taylor',5678901234,'Mother');
+INSERT INTO Contacts (Contact_ID, Student_ID, First_Name, Last_Name, Phone_Nr, Relationship) VALUES ('C006','STU06','Robert','Wong',6789012345,'Father');
+INSERT INTO Contacts (Contact_ID, Student_ID, First_Name, Last_Name, Phone_Nr, Relationship) VALUES ('C007','STU07','Nancy','Johnson',7890123456,'Mother');
+INSERT INTO Contacts (Contact_ID, Student_ID, First_Name, Last_Name, Phone_Nr, Relationship) VALUES ('C008','STU08','Brian','Martinez',8901234567,'Father');
+INSERT INTO Contacts (Contact_ID, Student_ID, First_Name, Last_Name, Phone_Nr, Relationship) VALUES ('C009','STU09','Emily','Lee',9012345678,'Mother');
+INSERT INTO Contacts (Contact_ID, Student_ID, First_Name, Last_Name, Phone_Nr, Relationship) VALUES ('C010','STU10','Kevin','Kim',1230984567,'Father');
+
+INSERT INTO Students_Parents (Parent_ID, Student_ID, Student_Parent) VALUES ('P001','STU01','John Doe');
+INSERT INTO Students_Parents (Parent_ID, Student_ID, Student_Parent) VALUES ('P002','STU02','Mary Smith');
+INSERT INTO Students_Parents (Parent_ID, Student_ID, Student_Parent) VALUES ('P003','STU03','Robert Brown');
+INSERT INTO Students_Parents (Parent_ID, Student_ID, Student_Parent) VALUES ('P004','STU04','Linda Johnson');
+INSERT INTO Students_Parents (Parent_ID, Student_ID, Student_Parent) VALUES ('P005','STU05','Michael Williams');
+INSERT INTO Students_Parents (Parent_ID, Student_ID, Student_Parent) VALUES ('P006','STU06','Elizabeth Jones');
+INSERT INTO Students_Parents (Parent_ID, Student_ID, Student_Parent) VALUES ('P007','STU07','William Garcia');
+INSERT INTO Students_Parents (Parent_ID, Student_ID, Student_Parent) VALUES ('P008','STU08','Patricia Martinez');
+INSERT INTO Students_Parents (Parent_ID, Student_ID, Student_Parent) VALUES ('P009','STU09','James Rodriguez');
+INSERT INTO Students_Parents (Parent_ID, Student_ID, Student_Parent) VALUES ('P010','STU10','Barbara Lopez');
+
+INSERT INTO Cafeteria_Account (Account, Student_ID, Balance, Is_Active) VALUES (1001,'STU01',50,'Y');
+INSERT INTO Cafeteria_Account (Account, Student_ID, Balance, Is_Active) VALUES (1002,'STU02',45,'Y');
+INSERT INTO Cafeteria_Account (Account, Student_ID, Balance, Is_Active) VALUES (1003,'STU03',60,'Y');
+INSERT INTO Cafeteria_Account (Account, Student_ID, Balance, Is_Active) VALUES (1004,'STU04',55,'Y');
+INSERT INTO Cafeteria_Account (Account, Student_ID, Balance, Is_Active) VALUES (1005,'STU05',40,'Y');
+INSERT INTO Cafeteria_Account (Account, Student_ID, Balance, Is_Active) VALUES (1006,'STU06',35,'Y');
+INSERT INTO Cafeteria_Account (Account, Student_ID, Balance, Is_Active) VALUES (1007,'STU07',50,'Y');
+INSERT INTO Cafeteria_Account (Account, Student_ID, Balance, Is_Active) VALUES (1008,'STU08',65,'Y');
+INSERT INTO Cafeteria_Account (Account, Student_ID, Balance, Is_Active) VALUES (1009,'STU09',70,'Y');
+INSERT INTO Cafeteria_Account (Account, Student_ID, Balance, Is_Active) VALUES (1010,'STU10',45,'Y');
+
+-- 4. ACADEMIC STRUCTURE (Courses, Schedule, SECTIONS)
+INSERT INTO Course (COURSE_ID, SUBJECT_ID, DESCRIPTION) VALUES ('C001',101,'Intro to Mathematics');
+INSERT INTO Course (COURSE_ID, SUBJECT_ID, DESCRIPTION) VALUES ('C002',102,'Basic Science');
+INSERT INTO Course (COURSE_ID, SUBJECT_ID, DESCRIPTION) VALUES ('C003',103,'World History');
+INSERT INTO Course (COURSE_ID, SUBJECT_ID, DESCRIPTION) VALUES ('C004',104,'English Literature');
+INSERT INTO Course (COURSE_ID, SUBJECT_ID, DESCRIPTION) VALUES ('C005',105,'Art Fundamentals');
+INSERT INTO Course (COURSE_ID, SUBJECT_ID, DESCRIPTION) VALUES ('C006',106,'Music Theory');
+INSERT INTO Course (COURSE_ID, SUBJECT_ID, DESCRIPTION) VALUES ('C007',107,'Physical Education');
+INSERT INTO Course (COURSE_ID, SUBJECT_ID, DESCRIPTION) VALUES ('C008',108,'Computer Science Basics');
+INSERT INTO Course (COURSE_ID, SUBJECT_ID, DESCRIPTION) VALUES ('C009',109,'Geography Essentials');
+INSERT INTO Course (COURSE_ID, SUBJECT_ID, DESCRIPTION) VALUES ('C010',110,'Foreign Languages');
+
+INSERT INTO Schedule_Slots (Slot_ID, Day_Of_Week, Start_Time, End_Time, Period_Name) VALUES ('S01','Monday',8.00,9.00,'Period 1');
+INSERT INTO Schedule_Slots (Slot_ID, Day_Of_Week, Start_Time, End_Time, Period_Name) VALUES ('S02','Monday',9.00,10.00,'Period 2');
+INSERT INTO Schedule_Slots (Slot_ID, Day_Of_Week, Start_Time, End_Time, Period_Name) VALUES ('S03','Tuesday',8.00,9.00,'Period 1');
+INSERT INTO Schedule_Slots (Slot_ID, Day_Of_Week, Start_Time, End_Time, Period_Name) VALUES ('S04','Tuesday',9.00,10.00,'Period 2');
+INSERT INTO Schedule_Slots (Slot_ID, Day_Of_Week, Start_Time, End_Time, Period_Name) VALUES ('S05','Wednesday',8.00,9.00,'Period 1');
+INSERT INTO Schedule_Slots (Slot_ID, Day_Of_Week, Start_Time, End_Time, Period_Name) VALUES ('S06','Wednesday',9.00,10.00,'Period 2');
+INSERT INTO Schedule_Slots (Slot_ID, Day_Of_Week, Start_Time, End_Time, Period_Name) VALUES ('S07','Thursday',8.00,9.00,'Period 1');
+INSERT INTO Schedule_Slots (Slot_ID, Day_Of_Week, Start_Time, End_Time, Period_Name) VALUES ('S08','Thursday',9.00,10.00,'Period 2');
+INSERT INTO Schedule_Slots (Slot_ID, Day_Of_Week, Start_Time, End_Time, Period_Name) VALUES ('S09','Friday',8.00,9.00,'Period 1');
+INSERT INTO Schedule_Slots (Slot_ID, Day_Of_Week, Start_Time, End_Time, Period_Name) VALUES ('S10','Friday',9.00,10.00,'Period 2');
+
+-- Now that Teachers and Terms exist, Sections can be created
+INSERT INTO Sections (Section_ID, Course_ID, Term_ID, Teacher_ID, Room_ID, Capacity, Is_Active) VALUES (1,'C001','T2025F','T001','R001',30,'Y');
+INSERT INTO Sections (Section_ID, Course_ID, Term_ID, Teacher_ID, Room_ID, Capacity, Is_Active) VALUES (2,'C002','T2025F','T002','R002',25,'Y');
+INSERT INTO Sections (Section_ID, Course_ID, Term_ID, Teacher_ID, Room_ID, Capacity, Is_Active) VALUES (3,'C003','T2025F','T003','R003',20,'Y');
+INSERT INTO Sections (Section_ID, Course_ID, Term_ID, Teacher_ID, Room_ID, Capacity, Is_Active) VALUES (4,'C004','T2025F','T004','R004',35,'Y');
+INSERT INTO Sections (Section_ID, Course_ID, Term_ID, Teacher_ID, Room_ID, Capacity, Is_Active) VALUES (5,'C005','T2025F','T005','R005',40,'Y');
+INSERT INTO Sections (Section_ID, Course_ID, Term_ID, Teacher_ID, Room_ID, Capacity, Is_Active) VALUES (6,'C006','T2025F','T006','R006',28,'Y');
+INSERT INTO Sections (Section_ID, Course_ID, Term_ID, Teacher_ID, Room_ID, Capacity, Is_Active) VALUES (7,'C007','T2025F','T007','R007',32,'Y');
+INSERT INTO Sections (Section_ID, Course_ID, Term_ID, Teacher_ID, Room_ID, Capacity, Is_Active) VALUES (8,'C008','T2025F','T008','R008',27,'Y');
+INSERT INTO Sections (Section_ID, Course_ID, Term_ID, Teacher_ID, Room_ID, Capacity, Is_Active) VALUES (9,'C009','T2025F','T009','R009',30,'Y');
+INSERT INTO Sections (Section_ID, Course_ID, Term_ID, Teacher_ID, Room_ID, Capacity, Is_Active) VALUES (10,'C010','T2025F','T010','R010',33,'Y');
+
+-- 5. TRANSACTIONS & GRADING (Requires Sections & Enrollments)
+INSERT INTO Enrollments (ENROLLMENT_ID, STUDENT_ID, SECTION_ID, STATUS, FINAL_GRADE) VALUES ('E001','STU01',1,'A','B');
+INSERT INTO Enrollments (ENROLLMENT_ID, STUDENT_ID, SECTION_ID, STATUS, FINAL_GRADE) VALUES ('E002','STU02',2,'A','A');
+INSERT INTO Enrollments (ENROLLMENT_ID, STUDENT_ID, SECTION_ID, STATUS, FINAL_GRADE) VALUES ('E003','STU03',3,'A','C');
+INSERT INTO Enrollments (ENROLLMENT_ID, STUDENT_ID, SECTION_ID, STATUS, FINAL_GRADE) VALUES ('E004','STU04',4,'A','B');
+INSERT INTO Enrollments (ENROLLMENT_ID, STUDENT_ID, SECTION_ID, STATUS, FINAL_GRADE) VALUES ('E005','STU05',5,'A','A');
+INSERT INTO Enrollments (ENROLLMENT_ID, STUDENT_ID, SECTION_ID, STATUS, FINAL_GRADE) VALUES ('E006','STU06',6,'A','B');
+INSERT INTO Enrollments (ENROLLMENT_ID, STUDENT_ID, SECTION_ID, STATUS, FINAL_GRADE) VALUES ('E007','STU07',7,'A','C');
+INSERT INTO Enrollments (ENROLLMENT_ID, STUDENT_ID, SECTION_ID, STATUS, FINAL_GRADE) VALUES ('E008','STU08',8,'A','A');
+INSERT INTO Enrollments (ENROLLMENT_ID, STUDENT_ID, SECTION_ID, STATUS, FINAL_GRADE) VALUES ('E009','STU09',9,'A','B');
+INSERT INTO Enrollments (ENROLLMENT_ID, STUDENT_ID, SECTION_ID, STATUS, FINAL_GRADE) VALUES ('E010','STU10',10,'A','A');
+
+INSERT INTO Graded_Items (ITEM_ID, SECTION_ID, NAME, TYPE, MAX_SCORE, WEIGHT) VALUES (1,1,'HW1','Homework',100,10);
+INSERT INTO Graded_Items (ITEM_ID, SECTION_ID, NAME, TYPE, MAX_SCORE, WEIGHT) VALUES (2,2,'HW1','Homework',100,10);
+INSERT INTO Graded_Items (ITEM_ID, SECTION_ID, NAME, TYPE, MAX_SCORE, WEIGHT) VALUES (3,3,'HW1','Homework',100,10);
+INSERT INTO Graded_Items (ITEM_ID, SECTION_ID, NAME, TYPE, MAX_SCORE, WEIGHT) VALUES (4,4,'HW1','Homework',100,10);
+INSERT INTO Graded_Items (ITEM_ID, SECTION_ID, NAME, TYPE, MAX_SCORE, WEIGHT) VALUES (5,5,'HW1','Homework',100,10);
+INSERT INTO Graded_Items (ITEM_ID, SECTION_ID, NAME, TYPE, MAX_SCORE, WEIGHT) VALUES (6,6,'HW1','Homework',100,10);
+INSERT INTO Graded_Items (ITEM_ID, SECTION_ID, NAME, TYPE, MAX_SCORE, WEIGHT) VALUES (7,7,'HW1','Homework',100,10);
+INSERT INTO Graded_Items (ITEM_ID, SECTION_ID, NAME, TYPE, MAX_SCORE, WEIGHT) VALUES (8,8,'HW1','Homework',100,10);
+INSERT INTO Graded_Items (ITEM_ID, SECTION_ID, NAME, TYPE, MAX_SCORE, WEIGHT) VALUES (9,9,'HW1','Homework',100,10);
+INSERT INTO Graded_Items (ITEM_ID, SECTION_ID, NAME, TYPE, MAX_SCORE, WEIGHT) VALUES (10,10,'HW1','Homework',100,10);
+
+INSERT INTO Attendance (ATTENDANCE_ID, ENROLLMENT_ID, ATTENDANCE_DATE, STATUS) VALUES ('A001','E001',DATE '2025-09-01','P');
+INSERT INTO Attendance (ATTENDANCE_ID, ENROLLMENT_ID, ATTENDANCE_DATE, STATUS) VALUES ('A002','E002',DATE '2025-09-01','P');
+INSERT INTO Attendance (ATTENDANCE_ID, ENROLLMENT_ID, ATTENDANCE_DATE, STATUS) VALUES ('A003','E003',DATE '2025-09-01','A');
+INSERT INTO Attendance (ATTENDANCE_ID, ENROLLMENT_ID, ATTENDANCE_DATE, STATUS) VALUES ('A004','E004',DATE '2025-09-01','P');
+INSERT INTO Attendance (ATTENDANCE_ID, ENROLLMENT_ID, ATTENDANCE_DATE, STATUS) VALUES ('A005','E005',DATE '2025-09-01','P');
+INSERT INTO Attendance (ATTENDANCE_ID, ENROLLMENT_ID, ATTENDANCE_DATE, STATUS) VALUES ('A006','E006',DATE '2025-09-01','A');
+INSERT INTO Attendance (ATTENDANCE_ID, ENROLLMENT_ID, ATTENDANCE_DATE, STATUS) VALUES ('A007','E007',DATE '2025-09-01','P');
+INSERT INTO Attendance (ATTENDANCE_ID, ENROLLMENT_ID, ATTENDANCE_DATE, STATUS) VALUES ('A008','E008',DATE '2025-09-01','P');
+INSERT INTO Attendance (ATTENDANCE_ID, ENROLLMENT_ID, ATTENDANCE_DATE, STATUS) VALUES ('A009','E009',DATE '2025-09-01','A');
+INSERT INTO Attendance (ATTENDANCE_ID, ENROLLMENT_ID, ATTENDANCE_DATE, STATUS) VALUES ('A010','E010',DATE '2025-09-01','P');
+
+INSERT INTO Student_Grades (GRADE_ID, ENROLLMENT_ID, ITEM_ID, SCORE) VALUES ('G001','E001',1,95);
+INSERT INTO Student_Grades (GRADE_ID, ENROLLMENT_ID, ITEM_ID, SCORE) VALUES ('G002','E002',2,88);
+INSERT INTO Student_Grades (GRADE_ID, ENROLLMENT_ID, ITEM_ID, SCORE) VALUES ('G003','E003',3,76);
+INSERT INTO Student_Grades (GRADE_ID, ENROLLMENT_ID, ITEM_ID, SCORE) VALUES ('G004','E004',4,92);
+INSERT INTO Student_Grades (GRADE_ID, ENROLLMENT_ID, ITEM_ID, SCORE) VALUES ('G005','E005',5,85);
+INSERT INTO Student_Grades (GRADE_ID, ENROLLMENT_ID, ITEM_ID, SCORE) VALUES ('G006','E006',6,90);
+INSERT INTO Student_Grades (GRADE_ID, ENROLLMENT_ID, ITEM_ID, SCORE) VALUES ('G007','E007',7,78);
+INSERT INTO Student_Grades (GRADE_ID, ENROLLMENT_ID, ITEM_ID, SCORE) VALUES ('G008','E008',8,94);
+INSERT INTO Student_Grades (GRADE_ID, ENROLLMENT_ID, ITEM_ID, SCORE) VALUES ('G009','E009',9,81);
+INSERT INTO Student_Grades (GRADE_ID, ENROLLMENT_ID, ITEM_ID, SCORE) VALUES ('G010','E010',10,87);
+
+INSERT INTO CAFETERIA_TRANSACTIONS (TRANSACTION_ID, ACCOUNT_ID, ITEM_ID, TYPE, AMOUNT, TRANSACTION_DATE) VALUES (1,1001,1,'B',5.50,DATE '2025-09-01');
+INSERT INTO CAFETERIA_TRANSACTIONS (TRANSACTION_ID, ACCOUNT_ID, ITEM_ID, TYPE, AMOUNT, TRANSACTION_DATE) VALUES (2,1002,2,'B',4.25,DATE '2025-09-01');
+INSERT INTO CAFETERIA_TRANSACTIONS (TRANSACTION_ID, ACCOUNT_ID, ITEM_ID, TYPE, AMOUNT, TRANSACTION_DATE) VALUES (3,1003,3,'B',6.00,DATE '2025-09-01');
+INSERT INTO CAFETERIA_TRANSACTIONS (TRANSACTION_ID, ACCOUNT_ID, ITEM_ID, TYPE, AMOUNT, TRANSACTION_DATE) VALUES (4,1004,4,'B',5.75,DATE '2025-09-01');
+INSERT INTO CAFETERIA_TRANSACTIONS (TRANSACTION_ID, ACCOUNT_ID, ITEM_ID, TYPE, AMOUNT, TRANSACTION_DATE) VALUES (5,1005,5,'B',3.50,DATE '2025-09-01');
+INSERT INTO CAFETERIA_TRANSACTIONS (TRANSACTION_ID, ACCOUNT_ID, ITEM_ID, TYPE, AMOUNT, TRANSACTION_DATE) VALUES (6,1006,6,'B',4.00,DATE '2025-09-01');
+INSERT INTO CAFETERIA_TRANSACTIONS (TRANSACTION_ID, ACCOUNT_ID, ITEM_ID, TYPE, AMOUNT, TRANSACTION_DATE) VALUES (7,1007,7,'B',5.25,DATE '2025-09-01');
+INSERT INTO CAFETERIA_TRANSACTIONS (TRANSACTION_ID, ACCOUNT_ID, ITEM_ID, TYPE, AMOUNT, TRANSACTION_DATE) VALUES (8,1008,8,'B',6.50,DATE '2025-09-01');
+INSERT INTO CAFETERIA_TRANSACTIONS (TRANSACTION_ID, ACCOUNT_ID, ITEM_ID, TYPE, AMOUNT, TRANSACTION_DATE) VALUES (9,1009,9,'B',4.75,DATE '2025-09-01');
+INSERT INTO CAFETERIA_TRANSACTIONS (TRANSACTION_ID, ACCOUNT_ID, ITEM_ID, TYPE, AMOUNT, TRANSACTION_DATE) VALUES (10,1010,10,'B',5.00,DATE '2025-09-01');
